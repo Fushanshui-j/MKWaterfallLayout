@@ -4,53 +4,64 @@
 
 ## 运行示例
 
-用 Xcode 打开 [示例工程](Example/MKWaterfallLayoutExample.xcodeproj)，选择 iPhone 模拟器或真机，按 ⌘R。工程通过相对路径引用本地包。[查看完整示例](Example/MKWaterfallLayoutExample.swift)。
+克隆仓库后，在 Xcode 打开 [MKWaterfallLayoutExample.xcodeproj](Example/MKWaterfallLayoutExample.xcodeproj)，选择 iPhone 模拟器或真机，按 ⌘R。示例直接引用本地 Package，可在 [示例源码](Example/MKWaterfallLayoutExample.swift) 中查看完整实现。
 
-旋转设备或调整窗口宽度观察列数变化。固定列数用 .fixed(2)，动画支持 .move、.fade、.none。列数至少为 1，列宽为正，间距非负。布局会测量全部子视图，大列表应分页并评估内存使用。
+纯 SwiftUI 演示。切换固定列数和自适应模式，比较重排动画。下方为相同内容的两列与三列布局。
 
-## Swift Package Manager
+<img src="Docs/MKWaterfallLayout1.jpg" width="275" alt="MKWaterfallLayout 示例">
+<img src="Docs/MKWaterfallLayout2.jpg" width="275" alt="MKWaterfallLayout 另一种显示状态">
 
-本地开发时在 Xcode 中选择 File → Add Package Dependencies → Add Local，选择本仓库根目录并勾选 `MKWaterfallLayout`。使用远程版本时，添加以下依赖，并在目标的 dependencies 中添加 `.product(name: "MKWaterfallLayout", package: "MKWaterfallLayout")`。
+## 集成
+
+### Swift Package Manager
+
+在 Xcode 的 Add Package Dependencies 中输入 `https://github.com/Fushanshui-j/MKWaterfallLayout.git`，选择分支 `main`，将 `MKWaterfallLayout` 添加到 App Target。手写 Package.swift 时，分别加入以下两项。
 
 ```swift
-.package(url: "https://github.com/Fushanshui-j/MKWaterfallLayout.git", from: "1.0.0")
+// Package.dependencies
+.package(url: "https://github.com/Fushanshui-j/MKWaterfallLayout.git", branch: "main")
+
+// target.dependencies
+.product(name: "MKWaterfallLayout", package: "MKWaterfallLayout")
 ```
 
-## CocoaPods
-
-在 Podfile 的应用 target 内添加以下一行，按实际目录调整路径，再运行 `pod install` 并打开生成的 workspace。
+### CocoaPods
 
 ```ruby
-pod 'MKWaterfallLayout', :path => '../MKWaterfallLayout'
-# 使用远程版本时，可将上面一行替换成下面一行
-# pod 'MKWaterfallLayout', :git => 'https://github.com/Fushanshui-j/MKWaterfallLayout.git', :tag => '1.0.0'
+pod 'MKWaterfallLayout', :git => 'https://github.com/Fushanshui-j/MKWaterfallLayout.git', :branch => 'main'
 ```
 
-依赖情况：仅使用系统框架。
+执行 `pod install` 后打开工作区。两种方式任选其一。
 
-## 使用片段
+## SwiftUI 用法
 
 ```swift
+import SwiftUI
 import MKWaterfallLayout
 
-ScrollView {
-    MKWaterfallLayout(.minimum(2), widthRange: .init(minimum: 130, maximum: 220))
-        .animated(.move) {
-            ForEach(0..<40, id: \.self) { index in
-                RoundedRectangle(cornerRadius: 16)
-                    .fill(Color.indigo.opacity(0.35 + Double(index % 5) * 0.12))
-                    .frame(height: CGFloat(80 + (index * 47) % 145))
-                    .overlay { Text("\(index + 1)").font(.title2.bold()) }
+struct MKGrid: View {
+    var body: some View {
+        ScrollView {
+            MKWaterfallLayout(
+                .minimum(2),
+                widthRange: .init(minimum: 130, maximum: 220),
+                spacingEdges: .init(horizontal: 12, vertical: 12)
+            ).animated(.move) {
+                ForEach(0..<40, id: \.self) { index in
+                    RoundedRectangle(cornerRadius: 12)
+                        .fill(.indigo)
+                        .frame(height: CGFloat(90 + index * 41 % 130))
+                }
             }
         }
-        .padding()
+    }
 }
 ```
 
-## 作者
+- `.minimum(2)` 根据容器宽度和期望列宽调整列数，`.fixed(3)` 锁定三列。可用空间不足时，最小列数优先，实际列宽可能超出期望范围。
+- `.animated(.move)`、`.animated(.fade)` 和 `.animated(.none)` 控制列数变化时的动画。也可直接用布局的尾随闭包。
+- 列数至少为 1，列宽必须为正且上限不小于下限，间距非负。此布局测量全部子视图，长列表请分页。
 
-[Fushanshui](https://github.com/Fushanshui-j)
+## 作者与许可
 
-## 许可
-
-见 [LICENSE](LICENSE)。
+[Fushanshui](https://github.com/Fushanshui-j) · [LICENSE](LICENSE)
