@@ -7,15 +7,15 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		342E8DDE95EA2761105EE9EA /* MKWaterfallLayoutExample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B81D21FBA604825E7D943FC /* MKWaterfallLayoutExample.swift */; };
+		342E8DDE95EA2761105EE9EA /* WaterfallLayoutExample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B81D21FBA604825E7D943FC /* WaterfallLayoutExample.swift */; };
 		824F43AB4A4A536D3B1A4707 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7D5C47ABC8D4B33CE02ECA24 /* Foundation.framework */; };
-		E6F87835C98BD3203D2486CB /* MKWaterfallLayout in Frameworks */ = {isa = PBXBuildFile; productRef = D9973EE2B6A1A84FE0D7937C /* MKWaterfallLayout */; };
+		E6F87835C98BD3203D2486CB /* WaterfallLayout in Frameworks */ = {isa = PBXBuildFile; productRef = D9973EE2B6A1A84FE0D7937C /* WaterfallLayout */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		2B81D21FBA604825E7D943FC /* MKWaterfallLayoutExample.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MKWaterfallLayoutExample.swift; sourceTree = "<group>"; };
+		2B81D21FBA604825E7D943FC /* WaterfallLayoutExample.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WaterfallLayoutExample.swift; sourceTree = "<group>"; };
 		7D5C47ABC8D4B33CE02ECA24 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
-		F78DAF156896351996C3E41F /* MKWaterfallLayoutExample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MKWaterfallLayoutExample.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F78DAF156896351996C3E41F /* WaterfallLayoutExample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WaterfallLayoutExample.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -24,7 +24,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				824F43AB4A4A536D3B1A4707 /* Foundation.framework in Frameworks */,
-				E6F87835C98BD3203D2486CB /* MKWaterfallLayout in Frameworks */,
+				E6F87835C98BD3203D2486CB /* WaterfallLayout in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -36,14 +36,14 @@
 			children = (
 				8B69D1F09E51747F0D53A06E /* Products */,
 				B04FE90787E48BF34A07B869 /* Frameworks */,
-				2B81D21FBA604825E7D943FC /* MKWaterfallLayoutExample.swift */,
+				2B81D21FBA604825E7D943FC /* WaterfallLayoutExample.swift */,
 			);
 			sourceTree = "<group>";
 		};
 		8B69D1F09E51747F0D53A06E /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				F78DAF156896351996C3E41F /* MKWaterfallLayoutExample.app */,
+				F78DAF156896351996C3E41F /* WaterfallLayoutExample.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -67,9 +67,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		381DBDFDD48B890E7DCB7E6F /* MKWaterfallLayoutExample */ = {
+		381DBDFDD48B890E7DCB7E6F /* WaterfallLayoutExample */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = B1165C52AA8F7B3BD5564EF4 /* Build configuration list for PBXNativeTarget "MKWaterfallLayoutExample" */;
+			buildConfigurationList = B1165C52AA8F7B3BD5564EF4 /* Build configuration list for PBXNativeTarget "WaterfallLayoutExample" */;
 			buildPhases = (
 				623BCE09E9B775F0193EFD72 /* Sources */,
 				44382093F034D33F6E96C866 /* Frameworks */,
@@ -79,12 +79,12 @@
 			);
 			dependencies = (
 			);
-			name = MKWaterfallLayoutExample;
+			name = WaterfallLayoutExample;
 			packageProductDependencies = (
-				D9973EE2B6A1A84FE0D7937C /* MKWaterfallLayout */,
+				D9973EE2B6A1A84FE0D7937C /* WaterfallLayout */,
 			);
-			productName = MKWaterfallLayoutExample;
-			productReference = F78DAF156896351996C3E41F /* MKWaterfallLayoutExample.app */;
+			productName = WaterfallLayoutExample;
+			productReference = F78DAF156896351996C3E41F /* WaterfallLayoutExample.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -96,7 +96,7 @@
 				LastSwiftUpdateCheck = 1600;
 				LastUpgradeCheck = 1600;
 			};
-			buildConfigurationList = DFAC74D1B9F89D9AE3B76A35 /* Build configuration list for PBXProject "MKWaterfallLayoutExample" */;
+			buildConfigurationList = DFAC74D1B9F89D9AE3B76A35 /* Build configuration list for PBXProject "WaterfallLayoutExample" */;
 			compatibilityVersion = "Xcode 3.2";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -114,7 +114,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				381DBDFDD48B890E7DCB7E6F /* MKWaterfallLayoutExample */,
+				381DBDFDD48B890E7DCB7E6F /* WaterfallLayoutExample */,
 			);
 		};
 /* End PBXProject section */
@@ -134,7 +134,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				342E8DDE95EA2761105EE9EA /* MKWaterfallLayoutExample.swift in Sources */,
+				342E8DDE95EA2761105EE9EA /* WaterfallLayoutExample.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -155,7 +155,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "io.github.fushanshui-j.MKWaterfallLayoutExample";
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.fushanshui-j.WaterfallLayoutExample";
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -231,7 +231,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "io.github.fushanshui-j.MKWaterfallLayoutExample";
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.fushanshui-j.WaterfallLayoutExample";
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -302,7 +302,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		B1165C52AA8F7B3BD5564EF4 /* Build configuration list for PBXNativeTarget "MKWaterfallLayoutExample" */ = {
+		B1165C52AA8F7B3BD5564EF4 /* Build configuration list for PBXNativeTarget "WaterfallLayoutExample" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				0A392A42E61975AEF98B8730 /* Release */,
@@ -311,7 +311,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		DFAC74D1B9F89D9AE3B76A35 /* Build configuration list for PBXProject "MKWaterfallLayoutExample" */ = {
+		DFAC74D1B9F89D9AE3B76A35 /* Build configuration list for PBXProject "WaterfallLayoutExample" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				F0C618B3BB84373E24137195 /* Debug */,
@@ -330,9 +330,9 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		D9973EE2B6A1A84FE0D7937C /* MKWaterfallLayout */ = {
+		D9973EE2B6A1A84FE0D7937C /* WaterfallLayout */ = {
 			isa = XCSwiftPackageProductDependency;
-			productName = MKWaterfallLayout;
+			productName = WaterfallLayout;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

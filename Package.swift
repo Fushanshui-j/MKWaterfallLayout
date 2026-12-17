@@ -2,11 +2,11 @@
 import PackageDescription
 
 let package = Package(
-    name: "MKWaterfallLayout",
+    name: "WaterfallLayout",
     platforms: [.iOS(.v16)],
-    products: [.library(name: "MKWaterfallLayout", targets: ["MKWaterfallLayout"])],
+    products: [.library(name: "WaterfallLayout", targets: ["WaterfallLayout"])],
     dependencies: [],
     targets: [
-        .target(name: "MKWaterfallLayout", dependencies: [])
+        .target(name: "WaterfallLayout", dependencies: [])
     ]
 )

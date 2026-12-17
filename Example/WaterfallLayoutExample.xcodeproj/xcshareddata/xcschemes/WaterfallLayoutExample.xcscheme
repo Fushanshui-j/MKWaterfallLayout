@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "381DBDFDD48B890E7DCB7E6F"
-               BuildableName = "MKWaterfallLayoutExample.app"
-               BlueprintName = "MKWaterfallLayoutExample"
-               ReferencedContainer = "container:MKWaterfallLayoutExample.xcodeproj">
+               BuildableName = "WaterfallLayoutExample.app"
+               BlueprintName = "WaterfallLayoutExample"
+               ReferencedContainer = "container:WaterfallLayoutExample.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -31,9 +31,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "381DBDFDD48B890E7DCB7E6F"
-            BuildableName = "MKWaterfallLayoutExample.app"
-            BlueprintName = "MKWaterfallLayoutExample"
-            ReferencedContainer = "container:MKWaterfallLayoutExample.xcodeproj">
+            BuildableName = "WaterfallLayoutExample.app"
+            BlueprintName = "WaterfallLayoutExample"
+            ReferencedContainer = "container:WaterfallLayoutExample.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -54,9 +54,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "381DBDFDD48B890E7DCB7E6F"
-            BuildableName = "MKWaterfallLayoutExample.app"
-            BlueprintName = "MKWaterfallLayoutExample"
-            ReferencedContainer = "container:MKWaterfallLayoutExample.xcodeproj">
+            BuildableName = "WaterfallLayoutExample.app"
+            BlueprintName = "WaterfallLayoutExample"
+            ReferencedContainer = "container:WaterfallLayoutExample.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -71,9 +71,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "381DBDFDD48B890E7DCB7E6F"
-            BuildableName = "MKWaterfallLayoutExample.app"
-            BlueprintName = "MKWaterfallLayoutExample"
-            ReferencedContainer = "container:MKWaterfallLayoutExample.xcodeproj">
+            BuildableName = "WaterfallLayoutExample.app"
+            BlueprintName = "WaterfallLayoutExample"
+            ReferencedContainer = "container:WaterfallLayoutExample.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

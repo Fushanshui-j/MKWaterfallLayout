@@ -1,6 +1,6 @@
 //
-//  MKWaterfallLayout.swift
-//  MKWaterfallLayout
+//  WaterfallLayout.swift
+//  WaterfallLayout
 //
 //  Created by Fushanshui on 11/20/26.
 //
@@ -8,10 +8,10 @@
 import SwiftUI
 
 // 自定义简单的瀑布流布局:没有实现懒加载缓存等.
-public struct MKWaterfallLayout: Layout {
+public struct WaterfallLayout: Layout {
 
     /// 瀑布流的列数规则
-    public enum MKColumnRule: Sendable {
+    public enum ColumnRule: Sendable {
         /// 允许的最小列数,其余根据卡片允许的[最小宽度...最大宽度]计算应该显示的列数
         case minimum(Int)
         /// 固定列数，不随可用宽度改变
@@ -19,7 +19,7 @@ public struct MKWaterfallLayout: Layout {
     }
 
     /// 卡片允许的宽度范围
-    public struct MKWidthRange: Sendable {
+    public struct WidthRange: Sendable {
         public init(minimum: CGFloat = 160, maximum: CGFloat = 300) {
             self.minimum = minimum
             self.maximum = maximum
@@ -32,7 +32,7 @@ public struct MKWaterfallLayout: Layout {
     }
 
     /// 卡片之间的间距
-    public struct MKSpacingEdges: Sendable {
+    public struct SpacingEdges: Sendable {
         public init(horizontal: CGFloat = 10, vertical: CGFloat = 10) {
             self.horizontal = horizontal
             self.vertical = vertical
@@ -45,21 +45,21 @@ public struct MKWaterfallLayout: Layout {
     }
 
     /// 瀑布流的列数规则
-    let columnRule: MKColumnRule
+    let columnRule: ColumnRule
     /// 卡片允许的宽度范围
-    let widthRange: MKWidthRange
+    let widthRange: WidthRange
     /// 卡片之间的间距
-    let spacingEdges: MKSpacingEdges
+    let spacingEdges: SpacingEdges
 
-    /// 创建 MKWaterfallLayout 的初始化方法
+    /// 创建 WaterfallLayout 的初始化方法
     /// - Parameters:
     ///   - columnRule: 瀑布流的列数规则
     ///   - widthRange: 卡片允许的宽度范围, 默认 minimum: 160, maximum: 300
     ///   - spacingEdges: 卡片之间的间距, 默认 卡片之间的间距: 10, vertical: 10
     public init(
-        _ columnRule: MKColumnRule = .minimum(2),
-        widthRange: MKWidthRange = MKWidthRange(),
-        spacingEdges: MKSpacingEdges = MKSpacingEdges()
+        _ columnRule: ColumnRule = .minimum(2),
+        widthRange: WidthRange = WidthRange(),
+        spacingEdges: SpacingEdges = SpacingEdges()
     ) {
         // 列数至少为 1
         switch columnRule {
@@ -250,8 +250,8 @@ public struct MKWaterfallLayout: Layout {
     }
 
     /// 返回指定列数的布局副本
-    fileprivate func waterfallLayout(_ columnCount: Int) -> MKWaterfallLayout {
-        MKWaterfallLayout(
+    fileprivate func waterfallLayout(_ columnCount: Int) -> WaterfallLayout {
+        WaterfallLayout(
             .fixed(max(1, columnCount)),
             widthRange: widthRange,
             spacingEdges: spacingEdges
@@ -259,8 +259,8 @@ public struct MKWaterfallLayout: Layout {
     }
 }
 
-extension MKWaterfallLayout {
-    public enum MKReflowAnimation: Sendable {
+extension WaterfallLayout {
+    public enum ReflowAnimation: Sendable {
         case none
         case fade
         case move
@@ -268,10 +268,10 @@ extension MKWaterfallLayout {
 
     @MainActor
     public func animated<Content: View>(
-        _ style: MKReflowAnimation = .move,
+        _ style: ReflowAnimation = .move,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        MKAnimatedWaterfallContent(
+        AnimatedWaterfallContent(
             layout: self,
             style: style,
             content: content()
@@ -279,9 +279,9 @@ extension MKWaterfallLayout {
     }
 }
 
-private struct MKAnimatedWaterfallContent<Content>: View where Content: View {
-    let layout: MKWaterfallLayout
-    let style: MKWaterfallLayout.MKReflowAnimation
+private struct AnimatedWaterfallContent<Content>: View where Content: View {
+    let layout: WaterfallLayout
+    let style: WaterfallLayout.ReflowAnimation
     let content: Content
 
     @State private var columnCount: Int? = nil

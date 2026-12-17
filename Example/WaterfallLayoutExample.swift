@@ -1,14 +1,14 @@
 //  Created by Fushanshui
 
 import SwiftUI
-import MKWaterfallLayout
+import WaterfallLayout
 
 @main
-struct MKWaterfallLayoutExample: App {
-    var body: some Scene { WindowGroup { MKGallery() } }
+struct WaterfallLayoutExample: App {
+    var body: some Scene { WindowGroup { Gallery() } }
 }
 
-private struct MKGallery: View {
+private struct Gallery: View {
     @State private var columns = 2
     @State private var animation = 1
     @State private var gap = 12.0
@@ -21,7 +21,7 @@ private struct MKGallery: View {
         ("晴空", "cloud.sun.fill", .blue, .indigo)
     ]
 
-    private var style: MKWaterfallLayout.MKReflowAnimation {
+    private var style: WaterfallLayout.ReflowAnimation {
         switch animation {
         case 1: .move
         case 2: .fade
@@ -47,7 +47,7 @@ private struct MKGallery: View {
                     Text("\(Int(gap)) pt").monospacedDigit().font(.subheadline)
                 }
                 ScrollView {
-                    MKWaterfallLayout(
+                    WaterfallLayout(
                         columns == 0 ? .minimum(2) : .fixed(columns),
                         widthRange: .init(minimum: 130, maximum: 220),
                         spacingEdges: .init(horizontal: gap, vertical: gap)
@@ -61,7 +61,7 @@ private struct MKGallery: View {
             .padding(.horizontal, 16)
             .pickerStyle(.segmented)
             .tint(.indigo)
-            .navigationTitle("MKWaterfallLayout")
+            .navigationTitle("WaterfallLayout")
             .navigationBarTitleDisplayMode(.inline)
         }
     }
