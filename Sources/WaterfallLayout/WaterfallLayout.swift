@@ -118,12 +118,13 @@ public struct WaterfallLayout: Layout {
             }
             let minimum = widthRange.minimum
             let spacing = spacingEdges.horizontal
-            width = CGFloat(columns) * minimum + CGFloat(columns - 1) * spacing
+            let ideal = CGFloat(columns) * minimum + CGFloat(columns - 1) * spacing
+            width = ideal.isFinite ? ideal : minimum
         }
 
         let frames = itemFrames(width: width, subviews: subviews)
 
-        return CGSize(width: width, height: frames.map(\.maxY).max() ?? 0)
+        return CGSize(width: width, height: frames.lazy.map(\.maxY).max() ?? 0)
     }
 
     /// 将卡片放到计算好的位置
@@ -169,6 +170,7 @@ public struct WaterfallLayout: Layout {
 
     // 测量卡片，计算每张卡片的位置
     private func itemFrames(width: CGFloat, subviews: Subviews) -> [CGRect] {
+        guard !subviews.isEmpty else { return [] }
         // 列数
         let columnCount: Int
         switch columnRule {
@@ -179,7 +181,9 @@ public struct WaterfallLayout: Layout {
         }
 
         // 横向间距
-        let horizontalSpacing = spacingEdges.horizontal
+        let horizontalSpacing = columnCount > 1
+            ? min(spacingEdges.horizontal, width / CGFloat(columnCount - 1))
+            : 0
         // 竖向间距
         let verticalSpacing = spacingEdges.vertical
 
@@ -194,10 +198,11 @@ public struct WaterfallLayout: Layout {
          - columnNextY[0] // 第 0 列下一张卡片的起始 y
          - columnNextY[1] // 第 1 列下一张卡片的起始 y
          */
-        var columnNextY = Array(repeating: CGFloat.zero, count: columnCount)
+        var columnNextY = Array(repeating: CGFloat.zero, count: min(columnCount, subviews.count))
 
         // 按子视图顺序记录每张卡片的 frame
         var frames: [CGRect] = []
+        frames.reserveCapacity(subviews.count)
 
         // 遍历卡片
         for subview in subviews {
@@ -218,7 +223,7 @@ public struct WaterfallLayout: Layout {
             let frame = CGRect(x: CGFloat(column) * (columnWidth + horizontalSpacing),
                                y: columnNextY[column],
                                width: columnWidth,
-                               height: size.height)
+                               height: size.height.isFinite ? max(0, size.height) : 0)
             frames.append(frame)
 
             // 更新这一列下一张卡片的起始位置
@@ -237,11 +242,14 @@ public struct WaterfallLayout: Layout {
         // 列间距
         let spacing = spacingEdges.horizontal
 
-        // 为了让每列至少有-最小宽度，最多能安排多少列
-        let maxColumns = max(1, Int((width + spacing) / (minimum + spacing)))
-
-        // 为了让每列不超过-最大宽度，至少需要多少列
-        let requiredColumns = max(1, Int(ceil((width + spacing) / (maximum + spacing))))
+        // 几何探测可能给出无穷宽度，极小的列宽也可能使商超出 Int 范围。
+        guard width.isFinite, width > 0 else { return minimumColumnCount }
+        func columns(_ itemWidth: CGFloat, rounding: FloatingPointRoundingRule) -> Int {
+            let ratio = (width + spacing) / (itemWidth + spacing)
+            return max(1, Int(exactly: ratio.rounded(rounding)) ?? minimumColumnCount)
+        }
+        let maxColumns = columns(minimum, rounding: .down)
+        let requiredColumns = columns(maximum, rounding: .up)
 
         // 优先使用较少的列，让卡片更大
         let columnCount = max(minimumColumnCount, min(requiredColumns, maxColumns))
