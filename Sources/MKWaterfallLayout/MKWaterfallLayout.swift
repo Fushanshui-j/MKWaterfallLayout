@@ -1,6 +1,6 @@
 //
-//  WaterfallLayout.swift
-//  WaterfallLayout
+//  MKWaterfallLayout.swift
+//  MKWaterfallLayout
 //
 //  Created by Fushanshui on 11/20/26.
 //
@@ -8,7 +8,7 @@
 import SwiftUI
 
 // 自定义简单的瀑布流布局:没有实现懒加载缓存等.
-public struct WaterfallLayout: Layout {
+public struct MKWaterfallLayout: Layout {
 
     /// 瀑布流的列数规则
     public enum ColumnRule: Sendable {
@@ -51,7 +51,7 @@ public struct WaterfallLayout: Layout {
     /// 卡片之间的间距
     let spacingEdges: SpacingEdges
 
-    /// 创建 WaterfallLayout 的初始化方法
+    /// 创建 MKWaterfallLayout 的初始化方法
     /// - Parameters:
     ///   - columnRule: 瀑布流的列数规则
     ///   - widthRange: 卡片允许的宽度范围, 默认 minimum: 160, maximum: 300
@@ -258,8 +258,8 @@ public struct WaterfallLayout: Layout {
     }
 
     /// 返回指定列数的布局副本
-    fileprivate func waterfallLayout(_ columnCount: Int) -> WaterfallLayout {
-        WaterfallLayout(
+    fileprivate func waterfallLayout(_ columnCount: Int) -> MKWaterfallLayout {
+        MKWaterfallLayout(
             .fixed(max(1, columnCount)),
             widthRange: widthRange,
             spacingEdges: spacingEdges
@@ -267,7 +267,7 @@ public struct WaterfallLayout: Layout {
     }
 }
 
-extension WaterfallLayout {
+extension MKWaterfallLayout {
     public enum ReflowAnimation: Sendable {
         case none
         case fade
@@ -279,7 +279,7 @@ extension WaterfallLayout {
         _ style: ReflowAnimation = .move,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        AnimatedWaterfallContent(
+        MKAnimatedWaterfallContent(
             layout: self,
             style: style,
             content: content()
@@ -287,9 +287,9 @@ extension WaterfallLayout {
     }
 }
 
-private struct AnimatedWaterfallContent<Content>: View where Content: View {
-    let layout: WaterfallLayout
-    let style: WaterfallLayout.ReflowAnimation
+private struct MKAnimatedWaterfallContent<Content>: View where Content: View {
+    let layout: MKWaterfallLayout
+    let style: MKWaterfallLayout.ReflowAnimation
     let content: Content
 
     @State private var columnCount: Int? = nil

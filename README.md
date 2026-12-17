@@ -1,15 +1,15 @@
-# WaterfallLayout
+# MKWaterfallLayout
 
 支持自适应列宽和列数变化动画的 SwiftUI 瀑布流。支持 iOS 16+，使用 Swift 6.2 或更高版本的工具链。
 
 ## 运行示例
 
-克隆仓库后，在 Xcode 打开 [WaterfallLayoutExample.xcodeproj](Example/WaterfallLayoutExample.xcodeproj)，选择 iPhone 模拟器或真机，按 ⌘R。示例工程已配置好组件依赖，可在 [示例源码](Example/WaterfallLayoutExample.swift) 中查看完整实现。
+克隆仓库后，在 Xcode 打开 [MKWaterfallLayoutExample.xcodeproj](Example/MKWaterfallLayoutExample.xcodeproj)，选择 iPhone 模拟器或真机，按 ⌘R。示例工程已配置好组件依赖，可在 [示例源码](Example/MKWaterfallLayoutExample.swift) 中查看完整实现。
 
 纯 SwiftUI 演示。切换固定列数和自适应模式，比较重排动画。下方为相同内容的两列与三列布局。
 
-<img src="Docs/WaterfallLayout1.jpg" width="275" alt="WaterfallLayout 示例">
-<img src="Docs/WaterfallLayout2.jpg" width="275" alt="WaterfallLayout 另一种显示状态">
+<img src="Docs/MKWaterfallLayout1.jpg" width="275" alt="MKWaterfallLayout 示例">
+<img src="Docs/MKWaterfallLayout2.jpg" width="275" alt="MKWaterfallLayout 另一种显示状态">
 
 ## 案例演练 · 从手机两列切换到大屏自适应
 
@@ -24,20 +24,20 @@
 
 ### Swift Package Manager
 
-在 Xcode 的 Add Package Dependencies 中输入 `https://github.com/Fushanshui-j/WaterfallLayout.git`，选择分支 `master`，将 `WaterfallLayout` 添加到 App Target。手写 Package.swift 时，分别加入以下两项。
+在 Xcode 的 Add Package Dependencies 中输入 `https://github.com/Fushanshui-j/MKWaterfallLayout.git`，选择分支 `master`，将 `MKWaterfallLayout` 添加到 App Target。手写 Package.swift 时，分别加入以下两项。
 
 ```swift
 // Package.dependencies
-.package(url: "https://github.com/Fushanshui-j/WaterfallLayout.git", branch: "master")
+.package(url: "https://github.com/Fushanshui-j/MKWaterfallLayout.git", branch: "master")
 
 // target.dependencies
-.product(name: "WaterfallLayout", package: "WaterfallLayout")
+.product(name: "MKWaterfallLayout", package: "MKWaterfallLayout")
 ```
 
 ### CocoaPods
 
 ```ruby
-pod 'WaterfallLayout', :git => 'https://github.com/Fushanshui-j/WaterfallLayout.git', :branch => 'master'
+pod 'MKWaterfallLayout', :git => 'https://github.com/Fushanshui-j/MKWaterfallLayout.git', :branch => 'master'
 ```
 
 执行 `pod install` 后打开工作区。两种方式任选其一。
@@ -46,12 +46,12 @@ pod 'WaterfallLayout', :git => 'https://github.com/Fushanshui-j/WaterfallLayout.
 
 ```swift
 import SwiftUI
-import WaterfallLayout
+import MKWaterfallLayout
 
 struct Grid: View {
     var body: some View {
         ScrollView {
-            WaterfallLayout(
+            MKWaterfallLayout(
                 .minimum(2),
                 widthRange: .init(minimum: 130, maximum: 220),
                 spacingEdges: .init(horizontal: 12, vertical: 12)
