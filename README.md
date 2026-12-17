@@ -4,7 +4,7 @@
 
 ## 运行示例
 
-克隆仓库后，在 Xcode 打开 [WaterfallLayoutExample.xcodeproj](Example/WaterfallLayoutExample.xcodeproj)，选择 iPhone 模拟器或真机，按 ⌘R。示例直接引用本地 Package，可在 [示例源码](Example/WaterfallLayoutExample.swift) 中查看完整实现。
+克隆仓库后，在 Xcode 打开 [WaterfallLayoutExample.xcodeproj](Example/WaterfallLayoutExample.xcodeproj)，选择 iPhone 模拟器或真机，按 ⌘R。示例工程已配置好组件依赖，可在 [示例源码](Example/WaterfallLayoutExample.swift) 中查看完整实现。
 
 纯 SwiftUI 演示。切换固定列数和自适应模式，比较重排动画。下方为相同内容的两列与三列布局。
 
