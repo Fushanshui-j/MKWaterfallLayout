@@ -3,12 +3,7 @@
 import SwiftUI
 import MKWaterfallLayout
 
-@main
-struct MKWaterfallLayoutExample: App {
-    var body: some Scene { WindowGroup { Gallery() } }
-}
-
-private struct Gallery: View {
+struct Gallery: View {
     @State private var columns = 2
     @State private var animation = 1
     @State private var gap = 12.0

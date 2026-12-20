@@ -7,6 +7,6 @@ let package = Package(
     products: [.library(name: "MKWaterfallLayout", targets: ["MKWaterfallLayout"])],
     dependencies: [],
     targets: [
-        .target(name: "MKWaterfallLayout", dependencies: [])
+        .target(name: "MKWaterfallLayout", dependencies: [], path: "MKWaterfallLayout/Classes")
     ]
 )

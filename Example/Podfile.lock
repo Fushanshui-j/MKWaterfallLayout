@@ -1,0 +1,16 @@
+PODS:
+  - MKWaterfallLayout (1.0.0)
+
+DEPENDENCIES:
+  - MKWaterfallLayout (from `../`)
+
+EXTERNAL SOURCES:
+  MKWaterfallLayout:
+    :path: "../"
+
+SPEC CHECKSUMS:
+  MKWaterfallLayout: 0cc0dc48296a9cc613f1116d53060486923b353c
+
+PODFILE CHECKSUM: 7fea90cad728e9bb64c306fa32034141f1acbb78
+
+COCOAPODS: 1.17.0
